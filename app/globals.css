@@ -142,3 +142,40 @@ footer{padding:65px 0 28px}
  .all-player-row .ownership{gap:4px}.all-player-row .ownership-value{font-size:10px;min-width:40px}.all-player-row .bar-track{display:none}
  .global-ownership-cell,.points-cell{font-size:10px}
 }
+
+/* Gameweek history page */
+.header-actions{display:flex;align-items:center;gap:12px}
+.history-nav{color:var(--green-dark);font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap}
+.history-nav:hover{text-decoration:underline}
+.history-hero{padding-top:54px}
+.history-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.history-form .submit{grid-column:1/-1;margin-top:4px}
+.history-form select{width:100%;border:1px solid #dfe6e0;background:#fbfcfb;border-radius:7px;padding:14px 15px;font-size:15px;font-weight:600;color:var(--ink)}
+.history-results{margin-top:44px}
+.history-table-wrap{width:100%;overflow-x:auto;background:white;border:1px solid var(--line);border-radius:10px}
+.history-table{width:100%;border-collapse:collapse;min-width:760px;text-align:left}
+.history-table th{padding:12px 13px;background:#fafbfa;color:#8d9991;font:9px 'DM Mono',monospace;letter-spacing:.6px;white-space:nowrap}
+.history-table td{padding:13px;border-top:1px solid #edf0ed;font-size:11px;white-space:nowrap}
+.history-table tbody tr{cursor:pointer}
+.history-table tbody tr:hover,.history-table tbody tr.selected-history-row{background:#f0f8f3}
+.history-table td:first-child{white-space:normal;min-width:150px}
+.history-table td:first-child strong,.history-table td:first-child small,.history-table td small{display:block}
+.history-table td small{margin-top:4px;color:var(--muted);font-size:9px}
+.team-detail{margin-top:28px}
+.team-detail .results-head{margin-bottom:22px}
+.history-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:20px 0 30px}
+.history-metrics>div{background:white;padding:16px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.history-metrics span{font:9px 'DM Mono',monospace;letter-spacing:.6px;color:var(--muted)}
+.history-metrics strong{font-size:16px;overflow-wrap:anywhere}
+.history-metrics small{font-size:10px;line-height:1.5;color:var(--muted)}
+.positive{color:var(--green-dark)!important;font-weight:700}
+.negative{color:var(--red)!important;font-weight:700}
+@media(max-width:650px){
+ .header-actions{gap:8px;flex-direction:column;align-items:flex-end}
+ .history-nav{font-size:10px}
+ .history-form{grid-template-columns:1fr}
+ .history-form .submit{grid-column:auto}
+ .history-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .history-metrics>div{padding:12px}
+ .history-metrics strong{font-size:13px}
+}

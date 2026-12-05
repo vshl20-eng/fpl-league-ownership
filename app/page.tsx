@@ -69,7 +69,7 @@ export default function Home() {
     <main className="shell">
       <header className="topbar">
         <a className="brand" href="#"><span className="brand-mark">FPL</span><span>League Ownership</span></a>
-        <span className="season-pill">MINI-LEAGUE ANALYSER</span>
+        <span className="header-actions"><a className="history-nav" href="/history">Gameweek history ↗</a><span className="season-pill">MINI-LEAGUE ANALYSER</span></span>
       </header>
 
       <section className="hero">
