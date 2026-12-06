@@ -179,3 +179,21 @@ footer{padding:65px 0 28px}
  .history-metrics>div{padding:12px}
  .history-metrics strong{font-size:13px}
 }
+
+/* League Gameweek Highlights */
+.league-highlights { margin: 24px 0 28px; }
+.highlights-title { margin-bottom: 12px; }
+.highlights-title h3 { margin: 0; font-size: 18px; font-weight: 750; }
+.highlights-title p { margin: 4px 0 0; color: var(--muted, #737373); font-size: 13px; }
+.highlights-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.highlight-card { min-width: 0; padding: 15px; border: 1px solid var(--border, #e5e7eb); border-radius: 14px; background: var(--card, #fff); display: flex; flex-direction: column; gap: 8px; }
+.highlight-label { color: var(--muted, #737373); font-size: 12px; line-height: 1.35; }
+.highlight-card strong { font-size: 22px; line-height: 1.15; font-weight: 800; overflow-wrap: anywhere; }
+.highlight-team { font-size: 12px; line-height: 1.4; color: var(--muted, #737373); overflow-wrap: anywhere; }
+.highlight-negative strong { color: #dc2626; }
+@media (max-width: 1050px) { .highlights-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .highlights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .highlight-card { padding: 12px; }
+  .highlight-card strong { font-size: 19px; }
+}

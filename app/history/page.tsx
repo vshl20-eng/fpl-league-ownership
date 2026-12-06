@@ -37,6 +37,31 @@ export default function HistoryPage() {
 
   const chosen = data?.teams.find(team => team.teamId === selected) ?? null;
 
+  const highlightLeaders = (() => {
+    const teams = data?.teams ?? [];
+    const bestBy = (field: string, eligible: (team: any) => boolean = () => true) =>
+      teams.filter(eligible).reduce<any>((best, team: any) =>
+        !best || Number(team[field] ?? 0) > Number(best[field] ?? 0) ? team : best, null);
+    const worstBy = (field: string, eligible: (team: any) => boolean = () => true) =>
+      teams.filter(eligible).reduce<any>((worst, team: any) =>
+        !worst || Number(team[field] ?? 0) < Number(worst[field] ?? 0) ? team : worst, null);
+    const hasTransfers = (team: any) =>
+      Number(team.transferCount ?? team.transfersMade ?? team.transferInCount ?? 0) > 0 ||
+      (Array.isArray(team.transfers) && team.transfers.length > 0);
+    const teamLabel = (team: any) => team
+      ? `${team.teamName ?? team.name ?? team.entryName ?? `Team ${team.teamId}`}${team.managerName ? ` · ${team.managerName}` : team.playerName ? ` · ${team.playerName}` : ""}`
+      : "—";
+    return {
+      actual: bestBy("actualPoints"),
+      hypothetical: bestBy("hypotheticalPoints"),
+      bestTransfer: bestBy("transferDifference", hasTransfers),
+      worstTransfer: worstBy("transferDifference", (team: any) => hasTransfers(team) && Number(team.transferDifference ?? 0) < 0),
+      bench: bestBy("pointsOnBench"),
+      teamLabel,
+    };
+  })();
+
+
   return (
     <main className="shell">
       <header className="topbar">
@@ -63,6 +88,19 @@ export default function HistoryPage() {
       {data && <>
         <section className="results history-results">
           <div className="results-head"><div><div className="eyebrow"><span className="eyebrow-dot" /> {data.gameweekName.toUpperCase()} · {data.finished ? "FINISHED" : "LIVE / IN PROGRESS"}</div><h2>{data.leagueName}</h2><p className="team-subtitle">Select a team below to inspect its captain, scorers and transfers</p></div><div className="league-total"><strong>{data.teams.length}</strong><span>TEAMS</span></div></div>
+          <section className="league-highlights">
+            <div className="highlights-title">
+              <div><h3>League Gameweek Highlights</h3><p>Top performances and transfer outcomes for this gameweek</p></div>
+            </div>
+            <div className="highlights-grid">
+              <div className="highlight-card"><span className="highlight-label">Most actual points</span><strong>{highlightLeaders.actual?.actualPoints ?? "—"} pts</strong><span className="highlight-team">{highlightLeaders.teamLabel(highlightLeaders.actual)}</span></div>
+              <div className="highlight-card"><span className="highlight-label">Most hypothetical points</span><strong>{highlightLeaders.hypothetical?.hypotheticalPoints ?? "—"} pts</strong><span className="highlight-team">{highlightLeaders.teamLabel(highlightLeaders.hypothetical)}</span></div>
+              <div className="highlight-card"><span className="highlight-label">Best transfers</span><strong>{highlightLeaders.bestTransfer ? `${Number(highlightLeaders.bestTransfer.transferDifference) > 0 ? "+" : ""}${highlightLeaders.bestTransfer.transferDifference} pts` : "—"}</strong><span className="highlight-team">{highlightLeaders.teamLabel(highlightLeaders.bestTransfer)}</span></div>
+              <div className="highlight-card highlight-negative"><span className="highlight-label">Worst transfers</span><strong>{highlightLeaders.worstTransfer ? `${highlightLeaders.worstTransfer.transferDifference} pts` : "No negative impact"}</strong><span className="highlight-team">{highlightLeaders.worstTransfer ? highlightLeaders.teamLabel(highlightLeaders.worstTransfer) : "All teams with transfers broke even or gained points"}</span></div>
+              <div className="highlight-card"><span className="highlight-label">Most points on bench</span><strong>{highlightLeaders.bench?.pointsOnBench ?? "—"} pts</strong><span className="highlight-team">{highlightLeaders.teamLabel(highlightLeaders.bench)}</span></div>
+            </div>
+          </section>
+
           <div className="table-heading"><div><h3>League gameweek table</h3><p>Sorted by cumulative league points</p></div></div>
           <div className="history-table-wrap"><table className="history-table"><thead><tr><th>TEAM</th><th>GW PTS</th><th>TOTAL</th><th>CAPTAIN</th><th>TOP XI</th><th>IF TOP XI CAPTAIN</th></tr></thead>
             <tbody>{data.teams.map(team => <tr key={team.teamId} className={selected === team.teamId ? "selected-history-row" : ""} onClick={() => setSelected(selected === team.teamId ? null : team.teamId)}>
